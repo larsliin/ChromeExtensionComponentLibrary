@@ -36,6 +36,7 @@
         const subAction = action.subActions?.find((option) => option.id === value);
         if (subAction && !subAction.disabled) emit('action', subAction.id, action.id);
     }
+
 </script>
 
 <template>
@@ -130,4 +131,5 @@
         opacity: 0.6;
         cursor: default;
     }
+
 </style>

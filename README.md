@@ -17,6 +17,10 @@ A collection of reusable Vue 3 components for building accessible interfaces in 
 
 ### Form fields
 
+- **[BaseToggleGroup](docs/components/base-toggle-group.md)** - Independent icon-tool toggles with fold-out menus; multiple tools can be active
+- **[BaseButtonToggle](docs/components/base-button-toggle.md)** - Text-only radio-style segments with one required selection
+- **[BaseInput](docs/components/base-input.md)** - Text field with optional free-text autocomplete suggestions
+- **[BaseFileInput](docs/components/base-file-input.md)** - Single-file picker field with filename display and clear button
 - **[BaseSelect](docs/components/base-select.md)** - Native select field
 - **[BaseMenuSelect](docs/components/base-menu-select.md)** - Compact custom dropdown
 - **[BaseCheckbox](docs/components/base-checkbox.md)** - Checkbox with optional label

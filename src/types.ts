@@ -1,4 +1,4 @@
-/** Option shape shared by BaseSelect and BaseMenuSelect. */
+/** Option shape shared by BaseSelect, BaseMenuSelect, and BaseButtonToggle. */
 export interface SelectOption<T extends string = string> {
     value: T;
     label: string;

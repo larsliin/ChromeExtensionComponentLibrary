@@ -9,7 +9,7 @@ A collection of Vue 3 components designed specifically for Chrome extensions.
 - **[BaseButton](/components/base-button)** - Button with `primary`, `secondary`, `danger`, `tool` and `bare` variants
 - **[BaseCopyButton](/components/base-copy-button)** - Clipboard button with temporary success feedback and stable width
 - **[BaseIconButton](/components/base-icon-button)** - Icon-only toolbar, primary, or filled secondary button with required label and toggle state
-- **[BaseToggleGroup](/components/base-toggle-group)** - Data-driven compact icon toolbar with toggle buttons and fold-out radio menus
+- **[BaseToggleGroup](/components/base-toggle-group)** - Independent icon-tool toggles with fold-out menus; multiple tools can be active
 - **[BaseHeroButton](/components/base-hero-button)** - Large glossy call-to-action with custom slot content
 
 ### Branding
@@ -22,6 +22,9 @@ A collection of Vue 3 components designed specifically for Chrome extensions.
 
 ### Form fields
 
+- **[BaseButtonToggle](/components/base-button-toggle)** - Text-only radio-style segments with one required selection
+- **[BaseInput](/components/base-input)** - Text field with optional free-text autocomplete suggestions
+- **[BaseFileInput](/components/base-file-input)** - Single-file picker field with filename display and clear button
 - **[BaseSelect](/components/base-select)** - Native dropdown field
 - **[BaseMenuSelect](/components/base-menu-select)** - Compact dropdown with custom trigger and floating panel
 - **[BaseCheckbox](/components/base-checkbox)** - Checkbox with optional label
