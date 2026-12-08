@@ -27,7 +27,7 @@ const actions = computed(() => [
       { id: 'freeform', label: 'Freeform crop', icon: 'bi-vector-pen', active: activeCropMode.value === 'freeform' },
     ],
   },
-  { id: 'rotate', label: 'Rotate', icon: 'bi-arrow-clockwise', active: activeTool.value === 'rotate' },
+  { id: 'rotate', label: 'Rotate', title: 'Rotate the image 90°', icon: 'bi-arrow-clockwise', active: activeTool.value === 'rotate' },
 ])
 
 function handleAction(id, parentId) {
@@ -126,8 +126,9 @@ Both tools below start active. Clicking either requests a change to that tool on
 |------|------|-------------|
 | `label` | `string` | Required accessible name for the action group |
 | `actions` | `readonly BaseToggleGroupAction[]` | Ordered action definitions (`id`, `label`, `icon`, optional `title`, `active`, `disabled`, and `subActions`) |
+| `tooltipPlacement` | `TooltipPlacement` | Preferred tooltip position for every button and menu trigger. Defaults to `'bottom'`, since the group is usually a toolbar and tooltips should not cover the canvas above it |
 
-`BaseToggleGroupAction` and `BaseToggleGroupSubAction` are exported types. Each uses `id`, `label`, and a Bootstrap icon class suffix. Both support an optional `title` tooltip; subaction titles appear on menu options. The fold-out trigger's accessible name includes the current selection (e.g. "Crop: Rectangle crop") and is also its tooltip unless `title` is set.
+`BaseToggleGroupAction` and `BaseToggleGroupSubAction` are exported types. Each uses `id`, `label`, and a Bootstrap icon class suffix. Both support an optional `title`. On a toggle button the `label` is the tooltip heading and `title` is the secondary hint line; subaction titles appear as tooltips on menu options. The fold-out trigger's accessible name includes the current selection (e.g. "Crop: Rectangle crop") and is also its tooltip unless `title` is set. No native `title` attributes are rendered.
 
 ## Events
 

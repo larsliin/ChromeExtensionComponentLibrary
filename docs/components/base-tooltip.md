@@ -90,11 +90,28 @@ The tooltip is at most 240px wide, so long text wraps. Use the `content` slot fo
 </BaseTooltip>
 ```
 
+## Heading and hint
+
+Set `hint` to show `text` as a bold heading with a smaller secondary line below it. The `content` slot takes precedence over both.
+
+<ComponentPreview>
+  <BaseTooltip text="Rectangle crop" hint="Drag to select a rectangular area">
+    <BaseButton variant="secondary">Heading and hint</BaseButton>
+  </BaseTooltip>
+</ComponentPreview>
+
+```vue
+<BaseTooltip text="Rectangle crop" hint="Drag to select a rectangular area">
+  <BaseButton variant="secondary">Crop</BaseButton>
+</BaseTooltip>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `text` | `string` | — | Tooltip text. Nothing is shown without `text` or a `content` slot |
+| `text` | `string` | — | Tooltip text, or the heading when `hint` is set. Nothing is shown without `text` or a `content` slot |
+| `hint` | `string` | — | Secondary line under `text`. Ignored when the `content` slot is provided |
 | `placement` | `TooltipPlacement` | `'top'` | `top`, `top-start`, `top-end`, `bottom`, `bottom-start`, `bottom-end`, `left`, `left-start`, `left-end`, `right`, `right-start`, `right-end` |
 | `offset` | `number` | `0` | Extra pixels between the arrow tip and the trigger. Negative values are treated as `0` |
 | `delay` | `number` | `400` | Milliseconds before the tooltip appears. It hides immediately |
@@ -117,7 +134,7 @@ The tooltip is at most 240px wide, so long text wraps. Use the `content` slot fo
 - It is rendered in `<body>` with fixed positioning, so parents with `overflow: hidden` do not clip it. It follows its trigger on scroll and resize.
 - The wrapper element uses `display: contents`, so it does not affect the layout of the trigger. Classes and attributes belong on the trigger, not on `BaseTooltip`.
 - Tooltips supplement the trigger. Do not put essential information or interactive content in them; give icon-only triggers an accessible name.
-- Do not wrap a component that already sets a native `title`, such as [BaseIconButton](/components/base-icon-button), or the browser shows its own tooltip as well. Use `BaseButton` with an `aria-label` for icon-only triggers.
+- Do not wrap a component that sets a native `title`, or the browser shows its own tooltip as well. [BaseIconButton](/components/base-icon-button), [BaseMenuSelect](/components/base-menu-select) and [BaseToggleGroup](/components/base-toggle-group) already include a `BaseTooltip` and render no native `title`.
 
 ## Tokens used
 

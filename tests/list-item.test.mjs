@@ -75,7 +75,7 @@ test('icon actions distinguish plain buttons from explicit toggles in every vari
         assert.match(plain, /type="submit"/);
         assert.match(plain, / disabled/);
         assert.match(plain, /aria-label="Open documentation"/);
-        assert.match(plain, /title="Open documentation"/);
+        assert.doesNotMatch(plain, /\btitle=/);
         assert.doesNotMatch(plain, /aria-pressed/);
 
         for (const active of [false, true]) {

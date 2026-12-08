@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="T extends string">
     import { computed, nextTick, onBeforeUnmount, shallowRef, useId, useTemplateRef, watch } from 'vue';
-    import type { SelectOption } from '../types';
+    import type { SelectOption, TooltipPlacement } from '../types';
+    import BaseTooltip from './BaseTooltip.vue';
 
     const props = withDefaults(defineProps<{
         /** Accessible name, e.g. "Theme". Announced together with the selected label. */
@@ -8,8 +9,11 @@
         options: readonly SelectOption<T>[];
         /** Optional trigger tooltip, falling back to the accessible trigger label. */
         title?: string;
+        /** Where the trigger tooltip prefers to appear. */
+        tooltipPlacement?: TooltipPlacement;
         disabled?: boolean;
     }>(), {
+        tooltipPlacement: 'top',
         disabled: false,
     });
 
@@ -188,19 +192,20 @@
         @keydown="handleKeydown"
         @focusout="closeOnFocusLeave"
     >
-        <button
-            ref="trigger"
-            class="menu-select__trigger"
-            type="button"
-            :aria-label="triggerLabel"
-            :title="title || triggerLabel"
-            :aria-expanded="open"
-            :aria-controls="panelId"
-            :disabled="disabled || enabledIndexes.length === 0"
-            @click="toggle"
-        >
-            <slot :selected="selectedOption">{{ selectedOption?.label }}</slot>
-        </button>
+        <BaseTooltip :text="title || triggerLabel" :placement="tooltipPlacement" :disabled="open">
+            <button
+                ref="trigger"
+                class="menu-select__trigger"
+                type="button"
+                :aria-label="triggerLabel"
+                :aria-expanded="open"
+                :aria-controls="panelId"
+                :disabled="disabled || enabledIndexes.length === 0"
+                @click="toggle"
+            >
+                <slot :selected="selectedOption">{{ selectedOption?.label }}</slot>
+            </button>
+        </BaseTooltip>
         <div
             v-if="open"
             :id="panelId"
@@ -210,24 +215,28 @@
             :aria-label="label"
             :style="panelStyle"
         >
-            <button
+            <BaseTooltip
                 v-for="(option, index) in options"
                 :key="option.value"
-                class="menu-select__option"
-                :class="{ 'menu-select__option--selected': option.value === model }"
-                type="button"
-                role="radio"
-                :aria-checked="option.value === model"
-                :disabled="option.disabled"
-                :title="option.title || option.label"
-                :tabindex="index === tabbableIndex ? 0 : -1"
-                @click="selectOption(option)"
-                @keydown="handleOptionKeydown($event, index)"
+                :text="option.title"
+                placement="right"
             >
-                <span class="menu-select__option-content">
-                    <slot name="option" :option="option" :selected="option.value === model">{{ option.label }}</slot>
-                </span>
-            </button>
+                <button
+                    class="menu-select__option"
+                    :class="{ 'menu-select__option--selected': option.value === model }"
+                    type="button"
+                    role="radio"
+                    :aria-checked="option.value === model"
+                    :disabled="option.disabled"
+                    :tabindex="index === tabbableIndex ? 0 : -1"
+                    @click="selectOption(option)"
+                    @keydown="handleOptionKeydown($event, index)"
+                >
+                    <span class="menu-select__option-content">
+                        <slot name="option" :option="option" :selected="option.value === model">{{ option.label }}</slot>
+                    </span>
+                </button>
+            </BaseTooltip>
         </div>
     </div>
 </template>

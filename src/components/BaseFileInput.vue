@@ -144,7 +144,7 @@
         cursor: not-allowed;
     }
 
-    .file-input__clear {
+    .file-input :deep(.file-input__clear) {
         position: absolute;
         z-index: 2;
         top: 50%;
