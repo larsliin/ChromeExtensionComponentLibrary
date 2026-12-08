@@ -40,6 +40,7 @@ export default defineConfig({
           { text: 'BaseSpinner', link: '/components/base-spinner' },
           { text: 'BaseSwitch', link: '/components/base-switch' },
           { text: 'BaseToggleGroup', link: '/components/base-toggle-group' },
+          { text: 'BaseTooltip', link: '/components/base-tooltip' },
         ],
       },
     ],

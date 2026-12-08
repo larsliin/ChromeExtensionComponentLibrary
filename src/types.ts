@@ -6,6 +6,13 @@ export interface SelectOption<T extends string = string> {
     disabled?: boolean;
 }
 
+/** Preferred BaseTooltip position relative to its trigger: side, optionally followed by alignment. */
+export type TooltipPlacement =
+    | 'top' | 'top-start' | 'top-end'
+    | 'bottom' | 'bottom-start' | 'bottom-end'
+    | 'left' | 'left-start' | 'left-end'
+    | 'right' | 'right-start' | 'right-end';
+
 /** A selectable option within a BaseToggleGroup action. */
 export interface BaseToggleGroupSubAction {
     id: string;

@@ -51,6 +51,10 @@
     --color-hero-icon-bg: rgb(255 255 255 / 12%);
     --color-hero-icon-sheen: rgb(255 255 255 / 20%);
     --color-hero-icon-border: rgb(255 255 255 / 25%);
+
+    /* Tooltip (BaseTooltip) — always dark, identical in both themes. */
+    --color-tooltip-bg: #1f2523;
+    --color-tooltip-text: #f1f3f2;
 }
 
 :root,

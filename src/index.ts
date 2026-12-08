@@ -18,5 +18,6 @@ export { default as BaseSelect } from './components/BaseSelect.vue';
 export { default as BaseSpinner } from './components/BaseSpinner.vue';
 export { default as BaseSwitch } from './components/BaseSwitch.vue';
 export { default as BaseToggleGroup } from './components/BaseToggleGroup.vue';
+export { default as BaseTooltip } from './components/BaseTooltip.vue';
 export { useCopyToClipboard } from './composables/useCopyToClipboard';
-export type { BaseToggleGroupAction, BaseToggleGroupSubAction, SelectOption } from './types';
+export type { BaseToggleGroupAction, BaseToggleGroupSubAction, SelectOption, TooltipPlacement } from './types';

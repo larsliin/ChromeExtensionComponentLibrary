@@ -39,6 +39,7 @@ A collection of Vue 3 components designed specifically for Chrome extensions.
 - **[BaseDialog](/components/base-dialog)** - Modal alerts and confirmations with compact actions and optional danger styling
 - **[BaseLoadingBar](/components/base-loading-bar)** - Indeterminate progress bar
 - **[BaseSpinner](/components/base-spinner)** - Circular loading indicator with five sizes
+- **[BaseTooltip](/components/base-tooltip)** - Always-dark hover and focus tooltip with an arrow and 12 placements
 
 ## Usage
 
