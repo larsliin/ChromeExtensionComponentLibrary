@@ -5,8 +5,8 @@
     type Side = 'top' | 'bottom' | 'left' | 'right';
 
     const OPPOSITE_SIDE: Record<Side, Side> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
-    // Distance from the trigger, which leaves room for the arrow tip.
-    const GAP = 10;
+    // Minimum distance from the trigger, which leaves room for the arrow tip.
+    const ARROW_GAP = 10;
     const VIEWPORT_MARGIN = 8;
     // Keeps the arrow clear of the tooltip's rounded corners.
     const ARROW_INSET = 14;
@@ -16,11 +16,14 @@
         text?: string;
         /** Preferred position. The tooltip flips or shifts when it would overflow the window. */
         placement?: TooltipPlacement;
+        /** Extra pixels between the tooltip's arrow tip and the trigger. */
+        offset?: number;
         /** Milliseconds before the tooltip appears. */
         delay?: number;
         disabled?: boolean;
     }>(), {
         placement: 'top',
+        offset: 0,
         delay: 400,
         disabled: false,
     });
@@ -61,6 +64,7 @@
         const viewportWidth = document.documentElement.clientWidth;
         const viewportHeight = document.documentElement.clientHeight;
         const [preferred, align = 'center'] = props.placement.split('-') as [Side, 'start' | 'end' | undefined];
+        const gap = ARROW_GAP + Math.max(props.offset, 0);
 
         const space: Record<Side, number> = {
             top: trigger.top - VIEWPORT_MARGIN,
@@ -69,17 +73,17 @@
             right: viewportWidth - trigger.right - VIEWPORT_MARGIN,
         };
         const horizontal = preferred === 'left' || preferred === 'right';
-        const required = (horizontal ? width : height) + GAP;
+        const required = (horizontal ? width : height) + gap;
         const opposite = OPPOSITE_SIDE[preferred];
         const finalSide = space[preferred] < required && space[opposite] > space[preferred] ? opposite : preferred;
 
         let left: number;
         let top: number;
         if (!horizontal) {
-            top = finalSide === 'top' ? trigger.top - GAP - height : trigger.bottom + GAP;
+            top = finalSide === 'top' ? trigger.top - gap - height : trigger.bottom + gap;
             left = align === 'start' ? trigger.left : align === 'end' ? trigger.right - width : trigger.left + trigger.width / 2 - width / 2;
         } else {
-            left = finalSide === 'left' ? trigger.left - GAP - width : trigger.right + GAP;
+            left = finalSide === 'left' ? trigger.left - gap - width : trigger.right + gap;
             top = align === 'start' ? trigger.top : align === 'end' ? trigger.bottom - height : trigger.top + trigger.height / 2 - height / 2;
         }
         left = clamp(left, VIEWPORT_MARGIN, viewportWidth - width - VIEWPORT_MARGIN);
@@ -194,7 +198,7 @@
     });
 
     // Content can change while the tooltip is open, so keep the placement in sync.
-    watch(() => [props.text, props.placement], () => {
+    watch(() => [props.text, props.placement, props.offset], () => {
         if (visible.value) void nextTick(position);
     });
 

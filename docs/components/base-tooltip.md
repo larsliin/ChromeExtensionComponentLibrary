@@ -52,6 +52,23 @@ import { BaseButton, BaseTooltip } from 'chrome-extension-component-library'
 
 If the tooltip does not fit on the preferred side, it flips to the opposite side when there is more room there. It is then shifted along the edge to stay at least 8px inside the window, and the arrow still points at the trigger.
 
+Set `offset` to add spacing between the arrow tip and the trigger:
+
+<ComponentPreview>
+  <BaseTooltip text="Offset: 0">
+    <BaseButton variant="secondary">offset 0</BaseButton>
+  </BaseTooltip>
+  <BaseTooltip text="Offset: 12" :offset="12">
+    <BaseButton variant="secondary">offset 12</BaseButton>
+  </BaseTooltip>
+</ComponentPreview>
+
+```vue
+<BaseTooltip text="Offset: 12" :offset="12">
+  <BaseButton variant="secondary">offset 12</BaseButton>
+</BaseTooltip>
+```
+
 ## Rich content
 
 The tooltip is at most 240px wide, so long text wraps. Use the `content` slot for formatted text.
@@ -79,6 +96,7 @@ The tooltip is at most 240px wide, so long text wraps. Use the `content` slot fo
 |------|------|---------|-------------|
 | `text` | `string` | — | Tooltip text. Nothing is shown without `text` or a `content` slot |
 | `placement` | `TooltipPlacement` | `'top'` | `top`, `top-start`, `top-end`, `bottom`, `bottom-start`, `bottom-end`, `left`, `left-start`, `left-end`, `right`, `right-start`, `right-end` |
+| `offset` | `number` | `0` | Extra pixels between the arrow tip and the trigger. Negative values are treated as `0` |
 | `delay` | `number` | `400` | Milliseconds before the tooltip appears. It hides immediately |
 | `disabled` | `boolean` | `false` | Never shows the tooltip |
 
