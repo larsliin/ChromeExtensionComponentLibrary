@@ -34,6 +34,7 @@ A collection of reusable Vue 3 components for building accessible interfaces in 
 - **[BaseAlert](docs/components/base-alert.md)** - Error, warning, and information messages
 - **[BaseDialog](docs/components/base-dialog.md)** - Modal alerts and confirmations with content-width actions and optional danger styling
 - **[BaseLoadingBar](docs/components/base-loading-bar.md)** - Indeterminate progress indicator
+- **[BaseTooltip](docs/components/base-tooltip.md)** - Always-dark hover and focus tooltip with an arrow and 12 placements
 
 See the [component documentation](docs/components/index.md) for the component overview, examples, and API details.
 
