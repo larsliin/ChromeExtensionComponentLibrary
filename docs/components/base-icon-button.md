@@ -7,7 +7,7 @@ const panActive = ref(false)
 
 # BaseIconButton
 
-Square icon-only button with toolbar, primary, and filled secondary variants. Requires a `label`, which is the `aria-label` and the heading of the built-in [BaseTooltip](/components/base-tooltip). The optional `title` replaces the tooltip heading without changing the accessible name, and `hint` adds a secondary line. No native `title` attribute is rendered, so the browser never shows a second tooltip. The default `tool` variant preserves the existing toolbar appearance.
+Square icon-only button with toolbar, primary, and filled secondary variants. Requires a `label` for its `aria-label`; by default it is also the tooltip. The optional `title` prop customizes the tooltip without changing the accessible name. The default `tool` variant preserves the existing toolbar appearance.
 
 <ComponentPreview>
   <BaseIconButton label="Refresh config">
@@ -59,57 +59,22 @@ Use `primary` for a prominent action and `secondary` for a neutral action, such 
 </BaseIconButton>
 ```
 
-## Tooltip
-
-The tooltip heading is `title`, falling back to `label`. Add `hint` for a secondary line and `placement` to choose the preferred side. The tooltip also shows on disabled buttons. For app-specific content such as a keyboard shortcut, use the `tooltip` slot, which replaces the heading and hint.
-
-<ComponentPreview>
-  <BaseIconButton label="Pan" hint="Drag the canvas">
-    <i class="bi bi-hand-index" aria-hidden="true" />
-  </BaseIconButton>
-  <BaseIconButton label="Save" placement="bottom">
-    <i class="bi bi-floppy" aria-hidden="true" />
-    <template #tooltip>Save <strong>Ctrl+S</strong></template>
-  </BaseIconButton>
-  <BaseIconButton label="Pan" hint="Unavailable without an image" disabled>
-    <i class="bi bi-hand-index" aria-hidden="true" />
-  </BaseIconButton>
-</ComponentPreview>
-
-```vue
-<BaseIconButton label="Pan" hint="Drag the canvas" placement="bottom" @click="pan">
-  <i class="bi bi-hand-index" aria-hidden="true" />
-</BaseIconButton>
-
-<BaseIconButton label="Save" @click="save">
-  <i class="bi bi-floppy" aria-hidden="true" />
-  <template #tooltip>Save <kbd>Ctrl+S</kbd></template>
-</BaseIconButton>
-```
-
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `label` | `string` | — | Accessible name and default tooltip heading. Required |
-| `title` | `string` | `label` | Tooltip heading. Never rendered as a native `title` attribute |
-| `hint` | `string` | — | Secondary tooltip line under the heading |
-| `placement` | `TooltipPlacement` | `'top'` | Preferred tooltip position |
+| `label` | `string` | — | Accessible name. Required |
+| `title` | `string` | `label` | Optional tooltip |
 | `active` | `boolean` | — | Toggle state. Sets `aria-pressed` and the active style. Omit for plain action buttons |
 | `variant` | `'tool' \| 'primary' \| 'secondary'` | `'tool'` | Toolbar, accent-filled, or neutral-filled appearance |
 
-Other attributes (`class`, `disabled`, `type`, `data-*`, ...) and listeners fall through to the `<button>`, not to the tooltip wrapper. Because the wrapper is the component's root element, a parent's scoped styles do not reach the button through the class; use `:deep(.my-class)`.
+Other attributes (`disabled`, ...) and listeners fall through to the `<button>`.
 
 ## Slots
 
 | Slot | Description |
 |------|-------------|
 | default | Icon content. Mark decorative icons with `aria-hidden="true"` |
-| `tooltip` | Tooltip content that replaces the heading and hint |
-
-## Exposed
-
-`focus()` and `getBoundingClientRect()` delegate to the button.
 
 ## Tokens used
 

@@ -2,16 +2,12 @@
     import { computed } from 'vue';
     import BaseIconButton from './BaseIconButton.vue';
     import BaseMenuSelect from './BaseMenuSelect.vue';
-    import type { BaseToggleGroupAction, TooltipPlacement } from '../types';
+    import type { BaseToggleGroupAction } from '../types';
 
-    const props = withDefaults(defineProps<{
+    const props = defineProps<{
         label: string;
         actions: readonly BaseToggleGroupAction[];
-        /** Preferred tooltip position for every button and menu trigger. Defaults to below the toolbar. */
-        tooltipPlacement?: TooltipPlacement;
-    }>(), {
-        tooltipPlacement: 'bottom',
-    });
+    }>();
 
     const emit = defineEmits<{
         action: [actionId: string, parentId?: string];
@@ -52,7 +48,6 @@
                 :model-value="selectedValue"
                 :label="action.label"
                 :title="action.title"
-                :tooltip-placement="tooltipPlacement"
                 :options="options"
                 :disabled="action.disabled"
                 @update:model-value="selectSubAction(action, $event)"
@@ -67,8 +62,7 @@
                 v-else
                 class="toggle-group__button"
                 :label="action.label"
-                :hint="action.title"
-                :placement="tooltipPlacement"
+                :title="action.title"
                 :active="action.active"
                 :disabled="action.disabled"
                 @click="emit('action', action.id)"
@@ -93,7 +87,7 @@
         border-radius: var(--radius-panel);
     }
 
-    .toggle-group :deep(.toggle-group__button),
+    .toggle-group .toggle-group__button,
     .toggle-group :deep(.menu-select__trigger) {
         display: grid;
         flex: 0 0 auto;
@@ -110,29 +104,29 @@
         border-radius: var(--radius-button);
     }
 
-    .toggle-group :deep(.toggle-group__button:hover:not(:disabled)),
+    .toggle-group .toggle-group__button:hover:not(:disabled),
     .toggle-group :deep(.menu-select__trigger:hover:not(:disabled)),
     .toggle-group :deep(.menu-select__trigger[aria-expanded='true']) {
         color: var(--color-text);
         background-color: var(--color-hover);
     }
 
-    .toggle-group :deep(.toggle-group__button.is-active:not(:disabled)) {
+    .toggle-group .toggle-group__button.is-active:not(:disabled) {
         color: var(--color-text);
         background-color: var(--color-active);
     }
 
-    .toggle-group :deep(.toggle-group__button:active:not(:disabled)) {
+    .toggle-group .toggle-group__button:active:not(:disabled) {
         box-shadow: inset 0 0 0 1px var(--color-border);
     }
 
-    .toggle-group :deep(.toggle-group__button:focus-visible),
+    .toggle-group .toggle-group__button:focus-visible,
     .toggle-group :deep(.menu-select__trigger:focus-visible) {
         outline: 1px solid var(--color-focus);
         outline-offset: -3px;
     }
 
-    .toggle-group :deep(.toggle-group__button:disabled),
+    .toggle-group .toggle-group__button:disabled,
     .toggle-group :deep(.menu-select__trigger:disabled) {
         opacity: 0.6;
         cursor: default;

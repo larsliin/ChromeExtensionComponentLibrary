@@ -5,7 +5,7 @@ import { ref } from 'vue'
 const themes = [
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
-  { value: 'auto', label: 'System', title: 'Follow the operating system' },
+  { value: 'auto', label: 'System' },
 ]
 const icons = { light: 'bi-sun', dark: 'bi-moon', auto: 'bi-circle-half' }
 const theme = ref('dark')
@@ -63,13 +63,10 @@ The options and selected value can change while the panel is open. Focus and pan
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `v-model` | `T extends string` | — | Selected value. Required |
-| `options` | `SelectOption<T>[]` | — | `{ value, label, title?, disabled? }`; an option with a `title` shows it as a tooltip to the right, otherwise it has none |
+| `options` | `SelectOption<T>[]` | — | `{ value, label, title?, disabled? }`; each option's tooltip falls back to its label |
 | `disabled` | `boolean` | `false` | Disables the trigger without changing option states |
 | `label` | `string` | — | Accessible name. The trigger announces `"{label}: {selected label}"` |
-| `title` | `string` | `label` + selected label | Trigger tooltip text; falls back to the accessible trigger label |
-| `tooltipPlacement` | `TooltipPlacement` | `'top'` | Preferred position of the trigger tooltip. It is hidden while the panel is open |
-
-The trigger and options render no native `title` attribute; tooltips come from [BaseTooltip](/components/base-tooltip). The tooltip is layered above the option panel.
+| `title` | `string` | `label` + selected label | Optional trigger tooltip; falls back to the accessible trigger label |
 
 ## Slots
 

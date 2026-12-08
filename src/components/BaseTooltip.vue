@@ -14,8 +14,6 @@
     const props = withDefaults(defineProps<{
         /** Tooltip text. Use the `content` slot for anything richer. */
         text?: string;
-        /** Secondary line shown under `text`. Ignored when the `content` slot is provided. */
-        hint?: string;
         /** Preferred position. The tooltip flips or shifts when it would overflow the window. */
         placement?: TooltipPlacement;
         /** Extra pixels between the tooltip's arrow tip and the trigger. */
@@ -200,7 +198,7 @@
     });
 
     // Content can change while the tooltip is open, so keep the placement in sync.
-    watch(() => [props.text, props.hint, props.placement, props.offset], () => {
+    watch(() => [props.text, props.placement, props.offset], () => {
         if (visible.value) void nextTick(position);
     });
 
@@ -231,13 +229,7 @@
                 :style="tooltipStyle"
             >
                 <span class="tooltip__arrow" aria-hidden="true" />
-                <slot name="content">
-                    <template v-if="hint">
-                        <div class="tooltip__heading">{{ text }}</div>
-                        <div class="tooltip__hint">{{ hint }}</div>
-                    </template>
-                    <template v-else>{{ text }}</template>
-                </slot>
+                <slot name="content">{{ text }}</slot>
             </div>
         </Teleport>
     </span>
@@ -267,17 +259,6 @@
         background-color: var(--color-tooltip-bg);
         border-radius: var(--radius-panel);
         box-shadow: var(--shadow-floating-panel);
-    }
-
-    .tooltip__heading {
-        font-size: 13px;
-        font-weight: 600;
-    }
-
-    .tooltip__hint {
-        margin-top: 2px;
-        font-size: 12px;
-        line-height: 1.4;
     }
 
     /* A rotated square centered on the tooltip edge; the half inside the tooltip blends into its background. */

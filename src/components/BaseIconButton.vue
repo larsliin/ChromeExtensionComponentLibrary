@@ -1,59 +1,30 @@
 <script setup lang="ts">
-    import { useTemplateRef } from 'vue';
-    import type { TooltipPlacement } from '../types';
     import BaseButton from './BaseButton.vue';
-    import BaseTooltip from './BaseTooltip.vue';
-
-    // The tooltip wrapper is the root element, so attributes belong on the button instead.
-    defineOptions({ inheritAttrs: false });
 
     withDefaults(defineProps<{
-        /** Accessible name and default tooltip heading. Required because the button has no visible text. */
+        /** Accessible name; also used as the tooltip. Required because the button has no visible text. */
         label: string;
-        /** Tooltip heading, falling back to the accessible label. Never rendered as a native `title`. */
+        /** Optional tooltip, falling back to the accessible label. */
         title?: string;
-        /** Secondary tooltip line under the heading. */
-        hint?: string;
-        placement?: TooltipPlacement;
         /** Toggle state. Leave undefined for plain action buttons so `aria-pressed` is omitted. */
         active?: boolean;
         variant?: 'tool' | 'primary' | 'secondary';
     }>(), {
-        placement: 'top',
         active: undefined,
         variant: 'tool',
-    });
-
-    defineSlots<{
-        default?: () => unknown;
-        /** Replaces the tooltip content, e.g. to show a keyboard shortcut. */
-        tooltip?: () => unknown;
-    }>();
-
-    const button = useTemplateRef<InstanceType<typeof BaseButton>>('button');
-
-    defineExpose({
-        focus: () => button.value?.focus(),
-        getBoundingClientRect: () => button.value?.getBoundingClientRect(),
     });
 </script>
 
 <template>
-    <BaseTooltip :text="title || label" :hint="hint" :placement="placement">
-        <template v-if="$slots.tooltip" #content>
-            <slot name="tooltip" />
-        </template>
-        <BaseButton
-            ref="button"
-            :variant="variant"
-            :class="{ 'is-active': active, 'action-icon-button': variant !== 'tool' }"
-            :aria-label="label"
-            :aria-pressed="active"
-            v-bind="$attrs"
-        >
-            <slot />
-        </BaseButton>
-    </BaseTooltip>
+    <BaseButton
+        :variant="variant"
+        :class="{ 'is-active': active, 'action-icon-button': variant !== 'tool' }"
+        :aria-label="label"
+        :title="title || label"
+        :aria-pressed="active"
+    >
+        <slot />
+    </BaseButton>
 </template>
 
 <style scoped>

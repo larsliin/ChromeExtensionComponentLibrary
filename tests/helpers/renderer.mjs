@@ -10,14 +10,9 @@ export function createTestRenderer() {
         tag, text, props: {}, childNodes: [], parent: null, ownerDocument,
         get children() { return this.childNodes.filter((child) => !child.tag.startsWith('#')); },
         focus() { this.focused = true; },
-        querySelectorAll() { return []; },
-        getBoundingClientRect() { return { top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 0 }; },
         scrollIntoView() { this.scrolled = true; },
     });
-    // Teleport target for `<Teleport to="body">`.
-    const body = node('body');
     const renderer = createRenderer({
-        querySelector: () => body,
         createElement: (tag) => node(tag),
         createText: (text) => node('#text', text),
         createComment: (text) => node('#comment', text),
@@ -43,5 +38,5 @@ export function createTestRenderer() {
             ...element.childNodes.flatMap((child) => findAll(tag, child)),
         ];
     }
-    return { renderer, node, body, listeners, findAll };
+    return { renderer, node, listeners, findAll };
 }

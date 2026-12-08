@@ -31,10 +31,9 @@ test('toggle group renders toggle buttons and a single fold-out trigger per nest
     });
 
     assert.match(html, /role="group" aria-label="Image tools"/);
-    assert.match(html, /aria-label="Crop: Rectangle crop"[^>]*aria-expanded="false"/);
+    assert.match(html, /aria-label="Crop: Rectangle crop" title="Crop: Rectangle crop"[^>]*aria-expanded="false"/);
     assert.doesNotMatch(html, /aria-label="Crop"/);
-    assert.match(html, /aria-label="Rotate"/);
-    assert.doesNotMatch(html, /\btitle=/);
+    assert.match(html, /aria-label="Rotate" title="Rotate"/);
     assert.doesNotMatch(html, /aria-label="Rotate"[^>]*aria-pressed/);
     assert.match(html, /aria-label="Grid"[^>]*aria-pressed="true"/);
     assert.equal((html.match(/class="bi bi-crop"/g) ?? []).length, 1);
@@ -58,7 +57,7 @@ test('toggle group labels and icons are rendered as text and classes, not HTML',
     assert.doesNotMatch(html, /<img\b|data-injected="yes"/);
 });
 
-test('toggle group never renders native titles; custom titles move to tooltips', async () => {
+test('toggle group honors custom fold-out trigger titles with label fallbacks', async () => {
     const html = await render(BaseToggleGroup, {
         label: 'Image tools',
         actions: [{
@@ -70,12 +69,16 @@ test('toggle group never renders native titles; custom titles move to tooltips',
                 { id: 'rectangle', label: 'Rectangle crop', title: 'Crop to a rectangle', icon: 'bi-crop' },
                 { id: 'circle', label: 'Circle crop', icon: 'bi-circle' },
             ],
-        }, { id: 'rotate', label: 'Rotate', title: 'Rotate the image', icon: 'bi-arrow-clockwise' }],
+        }],
     });
 
-    assert.match(html, /aria-label="Crop: None"/);
-    assert.match(html, /aria-label="Rotate"/);
-    assert.doesNotMatch(html, /\btitle=/);
+    assert.match(html, /aria-label="Crop: None" title="Crop the image"/);
+
+    const fallback = await render(BaseToggleGroup, {
+        label: 'Image tools',
+        actions: [{ id: 'crop', label: 'Crop', icon: 'bi-crop', subActions: [{ id: 'rectangle', label: 'Rectangle', icon: 'bi-crop' }] }],
+    });
+    assert.match(fallback, /aria-label="Crop: None" title="Crop: None"/);
 });
 
 test('parent and subaction disabled states affect only their intended controls', async () => {
@@ -114,8 +117,7 @@ test('menu select keeps a valid trigger label when selection is disabled or abse
             modelValue,
         });
 
-        assert.match(html, /aria-label="Mode: (Disabled|None)"/);
-        assert.doesNotMatch(html, /\btitle=/);
+        assert.match(html, /aria-label="Mode: (Disabled|None)" title="Mode: (Disabled|None)"/);
         assert.doesNotMatch(html, /aria-label="Mode: (Disabled|None)"[^>]*disabled/);
     }
 });
