@@ -14,6 +14,13 @@ export function createTestRenderer() {
         getAttribute(name) { return this.props[name] ?? null; },
         setAttribute(name, value) { this.props[name] = value; },
         removeAttribute(name) { delete this.props[name]; },
+        closest(selector) {
+            if (selector !== '[data-theme]') throw new Error(`Unsupported test selector: ${selector}`);
+            for (let element = this; element; element = element.parent) {
+                if (element.getAttribute('data-theme') !== null) return element;
+            }
+            return null;
+        },
         getBoundingClientRect() { return this.rect ?? { top: 0, left: 0, bottom: 0, right: 0, width: 0, height: 0 }; },
         focus() { this.focused = true; },
         scrollIntoView() { this.scrolled = true; },

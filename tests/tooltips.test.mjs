@@ -4,10 +4,11 @@ import { h, nextTick, shallowRef } from 'vue';
 import { BaseTooltip } from '../dist/index.js';
 import { createTestRenderer } from './helpers/renderer.mjs';
 
-function mountTooltip(t, { rich = false } = {}) {
+function mountTooltip(t, { rich = false, theme } = {}) {
     const { renderer, node, listeners, targets, findAll } = createTestRenderer();
     const body = node('body');
     const root = node('root');
+    if (theme) root.setAttribute('data-theme', theme);
     targets.set('body', body);
     const windowListeners = new Map();
     const observers = [];
@@ -51,7 +52,7 @@ function mountTooltip(t, { rich = false } = {}) {
     const trigger = findAll('button', root)[0];
     trigger.rect = { top: 300, left: 300, bottom: 330, right: 400, width: 100, height: 30 };
     return {
-        text, content, expanded, trigger, listeners, windowListeners, observers,
+        text, content, expanded, trigger, listeners, windowListeners, observers, root,
         panel: () => findAll('div', body).find((element) => element.props.role === 'tooltip'),
         enter: () => wrapper.props.onPointerenter({ pointerType: 'mouse' }),
         leave: () => wrapper.props.onPointerleave(),
@@ -61,6 +62,22 @@ function mountTooltip(t, { rich = false } = {}) {
             await nextTick();
         },
     };
+}
+
+for (const theme of ['dark', 'light']) {
+    test(`teleported tooltip inherits the ${theme} subtree theme and clears it on reopening`, async (t) => {
+        const tooltip = mountTooltip(t, { theme });
+        tooltip.enter();
+        await tooltip.advance();
+        assert.equal(tooltip.panel().props['data-theme'], theme);
+
+        tooltip.leave();
+        await nextTick();
+        tooltip.root.removeAttribute('data-theme');
+        tooltip.enter();
+        await tooltip.advance();
+        assert.equal(tooltip.panel().props['data-theme'], undefined);
+    });
 }
 
 for (const event of ['Escape', 'pointerdown']) {

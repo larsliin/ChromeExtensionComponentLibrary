@@ -51,10 +51,6 @@
     --color-hero-icon-bg: rgb(255 255 255 / 12%);
     --color-hero-icon-sheen: rgb(255 255 255 / 20%);
     --color-hero-icon-border: rgb(255 255 255 / 25%);
-
-    /* Tooltip (BaseTooltip) — always dark, identical in both themes. */
-    --color-tooltip-bg: #1f2523;
-    --color-tooltip-text: #f1f3f2;
 }
 
 :root,
@@ -109,6 +105,10 @@
     --color-hero-disabled-gloss-start: rgb(255 255 255 / 36%);
     --color-hero-disabled-gloss-end: rgb(255 255 255 / 8%);
     --color-hero-disabled-bounce: rgb(255 255 255 / 22%);
+
+    /* Tooltip (BaseTooltip) — lighter than the dark background so it stands out. */
+    --color-tooltip-bg: #3a4536;
+    --color-tooltip-text: #f1f3f2;
 }
 
 [data-theme='light'] {
@@ -162,4 +162,8 @@
     --color-hero-disabled-gloss-start: rgb(255 255 255 / 44%);
     --color-hero-disabled-gloss-end: rgb(255 255 255 / 10%);
     --color-hero-disabled-bounce: rgb(255 255 255 / 30%);
+
+    /* Tooltip (BaseTooltip) — stays dark in the light theme. */
+    --color-tooltip-bg: #1f2523;
+    --color-tooltip-text: #f1f3f2;
 }

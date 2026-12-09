@@ -40,6 +40,8 @@
     const visible = shallowRef(false);
     const side = shallowRef<Side>('top');
     const tooltipStyle = shallowRef<Record<string, string>>({});
+    // The tooltip is teleported to <body>, so it copies the trigger's subtree theme.
+    const theme = shallowRef<string>();
 
     let hovered = false;
     let focused = false;
@@ -105,7 +107,9 @@
     }
 
     function show() {
-        if (!props.disabled && (props.text || slots.content)) visible.value = true;
+        if (props.disabled || !(props.text || slots.content)) return;
+        theme.value = root.value?.closest('[data-theme]')?.getAttribute('data-theme') ?? undefined;
+        visible.value = true;
     }
 
     function hide() {
@@ -238,6 +242,7 @@
                 class="tooltip"
                 role="tooltip"
                 :data-side="side"
+                :data-theme="theme"
                 :style="tooltipStyle"
             >
                 <span class="tooltip__arrow" aria-hidden="true" />

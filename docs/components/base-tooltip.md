@@ -12,7 +12,7 @@ const placements = [
 
 # BaseTooltip
 
-Hover and keyboard-focus tooltip for buttons and similar controls. It has an arrow tip that follows the placement, is always dark in both themes, has no border, and stays inside the window by flipping and shifting. Wrap the trigger element and pass the tooltip text.
+Hover and keyboard-focus tooltip for buttons and similar controls. It has an arrow tip that follows the placement, is dark in both themes (lighter in the dark theme so it stands out), has no border, and stays inside the window by flipping and shifting. Wrap the trigger element and pass the tooltip text.
 
 <ComponentPreview>
   <BaseTooltip text="Refresh the configuration">
@@ -122,7 +122,7 @@ The tooltip is at most 240px wide, so long text wraps. Use the `content` slot fo
 
 ## Tokens used
 
-The tooltip is the same in dark and light themes.
+The tooltip is always dark with light text. In the dark theme its background is lighter than the page so it stays visible. It uses the theme of the trigger's nearest `[data-theme]` parent, even though it is rendered in `<body>`.
 
 - `--color-tooltip-bg`, `--color-tooltip-text`
 - `--font-family-base`, `--radius-panel`, `--shadow-floating-panel`
