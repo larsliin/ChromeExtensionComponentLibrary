@@ -112,9 +112,10 @@ The tooltip is at most 240px wide, so long text wraps. Use the `content` slot fo
 ## Behavior and accessibility
 
 - The tooltip appears on mouse hover and on keyboard focus (`:focus-visible`) after `delay`. It does not appear for touch input.
-- Escape, a pointer press, moving the pointer away, or moving focus away hides it.
+- Escape or a pointer press hides it and also cancels a pending appearance during `delay`. Moving the pointer or focus away hides it when neither remains on the trigger.
+- Removing `text` while there is no `content` slot hides the tooltip and removes its `aria-describedby` association, preserving any existing descriptions.
 - It has `role="tooltip"` and does not take pointer events, so it never blocks the page.
-- It is rendered in `<body>` with fixed positioning, so parents with `overflow: hidden` do not clip it. It follows its trigger on scroll and resize.
+- It is rendered in `<body>` with fixed positioning, so parents with `overflow: hidden` do not clip it. It follows its trigger on scroll and resize, and repositions when its content changes size, including rich slot content.
 - The wrapper element uses `display: contents`, so it does not affect the layout of the trigger. Classes and attributes belong on the trigger, not on `BaseTooltip`.
 - Tooltips supplement the trigger. Do not put essential information or interactive content in them; give icon-only triggers an accessible name.
 - Do not wrap a component that already sets a native `title`, such as [BaseIconButton](/components/base-icon-button), or the browser shows its own tooltip as well. Use `BaseButton` with an `aria-label` for icon-only triggers.

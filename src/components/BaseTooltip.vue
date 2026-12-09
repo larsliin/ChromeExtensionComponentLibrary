@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import { nextTick, onBeforeUnmount, shallowRef, useId, useTemplateRef, watch } from 'vue';
+    import { nextTick, onBeforeUnmount, onUpdated, shallowRef, useId, useTemplateRef, watch } from 'vue';
     import type { TooltipPlacement } from '../types';
 
     type Side = 'top' | 'bottom' | 'left' | 'right';
@@ -46,6 +46,7 @@
     let dismissed = false;
     let listening = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let resizeObserver: ResizeObserver | undefined;
 
     function getTrigger(): Element | null {
         return root.value?.firstElementChild ?? null;
@@ -110,6 +111,7 @@
     function hide() {
         clearTimeout(timer);
         visible.value = false;
+        removeListeners();
     }
 
     function dismiss() {
@@ -122,6 +124,11 @@
         if (!(hovered || focused) || dismissed || props.disabled) {
             hide();
             return;
+        }
+        if (!listening) {
+            listening = true;
+            document.addEventListener('keydown', handleKeydown, true);
+            document.addEventListener('pointerdown', dismiss, true);
         }
         if (!visible.value) timer = setTimeout(show, props.delay);
     }
@@ -167,6 +174,8 @@
     function removeListeners() {
         if (!listening) return;
         listening = false;
+        resizeObserver?.disconnect();
+        resizeObserver = undefined;
         document.removeEventListener('keydown', handleKeydown, true);
         document.removeEventListener('pointerdown', dismiss, true);
         window.removeEventListener('resize', position);
@@ -175,7 +184,6 @@
 
     watch(visible, async (isVisible, _wasVisible, onCleanup) => {
         if (!isVisible) {
-            removeListeners();
             setDescribedBy(false);
             return;
         }
@@ -186,9 +194,10 @@
         if (cancelled) return;
         position();
         setDescribedBy(true);
-        listening = true;
-        document.addEventListener('keydown', handleKeydown, true);
-        document.addEventListener('pointerdown', dismiss, true);
+        if (tooltip.value) {
+            resizeObserver = new ResizeObserver(position);
+            resizeObserver.observe(tooltip.value);
+        }
         window.addEventListener('resize', position);
         window.addEventListener('scroll', position, true);
     });
@@ -197,8 +206,11 @@
         if (isDisabled) hide();
     });
 
-    // Content can change while the tooltip is open, so keep the placement in sync.
-    watch(() => [props.text, props.placement, props.offset], () => {
+    onUpdated(() => {
+        if (!props.text && !slots.content) hide();
+    });
+
+    watch(() => [props.placement, props.offset], () => {
         if (visible.value) void nextTick(position);
     });
 

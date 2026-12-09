@@ -2,6 +2,7 @@ import { createRenderer, markRaw } from 'vue';
 
 export function createTestRenderer() {
     const listeners = new Map();
+    const targets = new Map();
     const ownerDocument = {
         addEventListener: (name, listener) => listeners.set(name, listener),
         removeEventListener: (name) => listeners.delete(name),
@@ -9,10 +10,16 @@ export function createTestRenderer() {
     const node = (tag, text = '') => markRaw({
         tag, text, props: {}, childNodes: [], parent: null, ownerDocument,
         get children() { return this.childNodes.filter((child) => !child.tag.startsWith('#')); },
+        get firstElementChild() { return this.children[0] ?? null; },
+        getAttribute(name) { return this.props[name] ?? null; },
+        setAttribute(name, value) { this.props[name] = value; },
+        removeAttribute(name) { delete this.props[name]; },
+        getBoundingClientRect() { return this.rect ?? { top: 0, left: 0, bottom: 0, right: 0, width: 0, height: 0 }; },
         focus() { this.focused = true; },
         scrollIntoView() { this.scrolled = true; },
     });
     const renderer = createRenderer({
+        querySelector: (selector) => targets.get(selector) ?? null,
         createElement: (tag) => node(tag),
         createText: (text) => node('#text', text),
         createComment: (text) => node('#comment', text),
@@ -38,5 +45,5 @@ export function createTestRenderer() {
             ...element.childNodes.flatMap((child) => findAll(tag, child)),
         ];
     }
-    return { renderer, node, listeners, findAll };
+    return { renderer, node, listeners, targets, findAll };
 }
